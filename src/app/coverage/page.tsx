@@ -3,7 +3,7 @@ import { site } from "@/config/site";
 import Image from "next/image";
 import Link from "next/link";
 import { buttonPrimary } from "@/components/form";
-import { type CoverageEvent, allCoverageViews, allStreamViews, eventVideoViews, events, nextUp, totalViews } from "@/content/coverage";
+import { type CoverageEvent, allCoverageViews, allOnAirHours, allStreamViews, eventVideoViews, events, nextUp, totalViews } from "@/content/coverage";
 import { compact } from "@/lib/stats";
 
 export const metadata: Metadata = {
@@ -51,8 +51,9 @@ function EventSection({ e, first }: { e: CoverageEvent; first: boolean }) {
             ))}
             {e.stream && (
               <p className="mt-4">
-                The {e.stream.name}
-                {e.stream.hours ? ` ran more than ${e.stream.hours} hours and` : ""} has passed {compact(e.stream.views)} views on YouTube.
+                {e.stream.hours &&
+                  `The ${e.stream.name} ran about ${e.stream.hours} hours${e.stream.onAirHours ? ` and I was on the mic for about ${e.stream.onAirHours} of them` : ""}. `}
+                {`It has passed ${compact(e.stream.views)} views on YouTube.`}
                 {e.stream.peakViewers &&
                   ` It peaked at ${compact(e.stream.peakViewers)} people watching live${e.stream.typicalViewers ? ` and held steady around ${e.stream.typicalViewers} most of the time` : ""}.`}
               </p>
@@ -67,6 +68,7 @@ function EventSection({ e, first }: { e: CoverageEvent; first: boolean }) {
           <dl className="mt-8 grid gap-6 sm:grid-cols-2">
             <Stat label={`Views on my ${e.name} videos`} value={compact(eventVideoViews(e))} />
             {e.stream && <Stat label={`Views on the ${e.stream.name}`} value={`${compact(e.stream.views)}+`} />}
+            {e.stream?.onAirHours && <Stat label="Hours on the mic" value={`~${e.stream.onAirHours}`} />}
             {e.stream?.peakViewers && <Stat label="Peak live viewers" value={compact(e.stream.peakViewers)} />}
           </dl>
 
@@ -133,9 +135,26 @@ export default function CoveragePage() {
         I call races live and keep fans in the loop before, during, and after. Here&apos;s what that looked like, race by race.
       </p>
 
+      <section aria-labelledby="commentator-heading" className="mt-10 rounded-sm border-2 border-ink px-6 py-6">
+        <h2 id="commentator-heading" className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">Live stream commentator for</h2>
+        <ul className="mt-4 flex flex-wrap items-center gap-x-10 gap-y-4">
+          {[...events].reverse().map((e) => (
+            <li key={e.slug}>
+              <a href={`#${e.slug}`} className="block hover:opacity-80">
+                {e.logo ? (
+                  <Image src={e.logo.src} alt={e.name} width={e.logo.width} height={e.logo.height} className="h-16 w-auto sm:h-20" />
+                ) : (
+                  <span className="font-display text-2xl uppercase sm:text-3xl">{e.name}</span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <dl className="mt-10 grid gap-6 sm:grid-cols-3">
         <Stat label="Views on my race coverage videos" value={compact(allCoverageViews)} />
-        <Stat label="Races on the mic" value={String(events.length)} />
+        <Stat label="Hours on the mic" value={`~${allOnAirHours}`} />
         <Stat label="Views on the live streams I called" value={`${compact(allStreamViews)}+`} />
       </dl>
 
