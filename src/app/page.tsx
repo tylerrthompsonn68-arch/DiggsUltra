@@ -3,7 +3,7 @@ import Link from "next/link";
 import { buttonPrimary, buttonSecondary } from "@/components/form";
 import { ReachStrip } from "@/components/reach-strip";
 import { site, socials } from "@/config/site";
-import { allCoverageViews, lastSoul } from "@/content/coverage";
+import { allCoverageViews, allStreamViews } from "@/content/coverage";
 import { compact } from "@/lib/stats";
 
 const offerings = [
@@ -109,8 +109,8 @@ export default function Home() {
               <dd className="font-display mt-1 text-4xl">{compact(allCoverageViews)}</dd>
             </div>
             <div className="border-t-2 border-ink pt-3">
-              <dt className="text-xs font-semibold uppercase tracking-wide text-ink-muted">Views on the English stream I called</dt>
-              <dd className="font-display mt-1 text-4xl">{compact(lastSoul.stream!.views)}+</dd>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-ink-muted">Views on the live streams I called</dt>
+              <dd className="font-display mt-1 text-4xl">{compact(allStreamViews)}+</dd>
             </div>
           </dl>
           <p className="mt-4 text-sm">

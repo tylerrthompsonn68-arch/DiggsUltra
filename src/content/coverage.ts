@@ -17,7 +17,17 @@ export type CoverageEvent = {
   story: string[];
   photo: Photo;
   gallery?: Photo[];
-  stream?: { views: number; hours: number; url: string; label: string };
+  stream?: {
+    /** e.g. "English stream", "live stream" */
+    name: string;
+    views: number;
+    hours?: number;
+    url?: string;
+    linkLabel?: string;
+    peakViewers?: number;
+    /** Typical concurrent viewers, e.g. "1.5K–2K" */
+    typicalViewers?: string;
+  };
   videos: CoverageVideo[];
   asOf: string;
 };
@@ -42,6 +52,8 @@ export const longhorn: CoverageEvent = {
     width: 1200,
     height: 1600,
   },
+  // Owner-supplied 2026-12-10 from YouTube analytics.
+  stream: { name: "live stream", views: 260_000, peakViewers: 7_000, typicalViewers: "1.5K–2K" },
   gallery: [
     {
       src: "/images/diggs/longhorn-booth-sign.jpg",
@@ -88,10 +100,11 @@ export const lastSoul: CoverageEvent = {
     height: 752,
   },
   stream: {
+    name: "English stream",
     views: 1_000_000, // "1M+" (1,007,373 on 2026-11-24)
     hours: 100,
     url: "https://www.youtube.com/watch?v=E5o4pTPZmPs",
-    label: "Watch the English stream",
+    linkLabel: "Watch the English stream",
   },
   videos: [
     { label: "Hype videos", detail: "Before the race: who to watch and why it matters", views: { instagram: 388_000, tiktok: 105_000 } },
@@ -104,6 +117,7 @@ export const lastSoul: CoverageEvent = {
 /** Newest first. */
 export const events: CoverageEvent[] = [longhorn, lastSoul];
 export const allCoverageViews = events.reduce((n, e) => n + eventVideoViews(e), 0);
+export const allStreamViews = events.reduce((n, e) => n + (e.stream?.views ?? 0), 0);
 
 /** Owner-supplied 2026-12-10. Date and place to add once confirmed. */
 export const nextUp: { name: string; when?: string; where?: string } = { name: "Matt Johnson's 23 Ranch" };

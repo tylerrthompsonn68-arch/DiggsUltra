@@ -61,7 +61,7 @@ export default function PartnersPage() {
             <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-muted">Races covered</h3>
             <p className="mt-2">Last Soul Ultra · Longhorn Last Stand</p>
             <p className="mt-1 text-sm text-ink-muted">
-              Last Soul 2026: {compact(eventVideoViews(lastSoul))} views on my videos, plus English commentary on a stream with {compact(lastSoul.stream!.views)}+ views. Longhorn Last Stand 2026: {compact(eventVideoViews(longhorn))} views on my videos.{" "}
+              Last Soul 2026: {compact(eventVideoViews(lastSoul))} views on my videos, plus English commentary on a stream with {compact(lastSoul.stream!.views)}+ views. Longhorn Last Stand 2026: {compact(eventVideoViews(longhorn))} views on my videos, plus live commentary on a stream with {compact(longhorn.stream!.views)}+ views.{" "}
               <Link href="/coverage" className="underline hover:text-sage">Breakdown</Link>
             </p>
           </div>

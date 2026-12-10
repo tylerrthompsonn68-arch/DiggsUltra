@@ -3,12 +3,12 @@ import { site } from "@/config/site";
 import Image from "next/image";
 import Link from "next/link";
 import { buttonPrimary } from "@/components/form";
-import { type CoverageEvent, allCoverageViews, eventVideoViews, events, lastSoul, nextUp, totalViews } from "@/content/coverage";
+import { type CoverageEvent, allCoverageViews, allStreamViews, eventVideoViews, events, nextUp, totalViews } from "@/content/coverage";
 import { compact } from "@/lib/stats";
 
 export const metadata: Metadata = {
   title: "Coverage",
-  description: `Ultramarathon live stream commentary and update videos. ${compact(allCoverageViews)} views on Diggs's race coverage videos across ${events.map((e) => e.name).join(" and ")}, plus English commentary on a ${compact(lastSoul.stream!.views)}+ view stream.`,
+  description: `Ultramarathon live stream commentary and update videos. ${compact(allCoverageViews)} views on Diggs's race coverage videos across ${events.map((e) => e.name).join(" and ")}, plus live commentary on streams with ${compact(allStreamViews)}+ views.`,
 };
 
 const n = (v: number) => v.toLocaleString("en-US");
@@ -50,18 +50,24 @@ function EventSection({ e, first }: { e: CoverageEvent; first: boolean }) {
               <p key={i} className={i ? "mt-4" : ""}>{p}</p>
             ))}
             {e.stream && (
-              <p className="mt-4">The English stream ran more than {e.stream.hours} hours and has passed {compact(e.stream.views)} views on YouTube.</p>
+              <p className="mt-4">
+                The {e.stream.name}
+                {e.stream.hours ? ` ran more than ${e.stream.hours} hours and` : ""} has passed {compact(e.stream.views)} views on YouTube.
+                {e.stream.peakViewers &&
+                  ` It peaked at ${compact(e.stream.peakViewers)} people watching live${e.stream.typicalViewers ? ` and held steady around ${e.stream.typicalViewers} most of the time` : ""}.`}
+              </p>
             )}
-            {e.stream && (
+            {e.stream?.url && (
               <a href={e.stream.url} target="_blank" rel="noopener" className="mt-4 inline-block text-sm font-semibold text-ink underline hover:text-sage">
-                {e.stream.label}
+                {e.stream.linkLabel}
               </a>
             )}
           </div>
 
           <dl className="mt-8 grid gap-6 sm:grid-cols-2">
             <Stat label={`Views on my ${e.name} videos`} value={compact(eventVideoViews(e))} />
-            {e.stream && <Stat label="Views on the English stream" value={`${compact(e.stream.views)}+`} />}
+            {e.stream && <Stat label={`Views on the ${e.stream.name}`} value={`${compact(e.stream.views)}+`} />}
+            {e.stream?.peakViewers && <Stat label="Peak live viewers" value={compact(e.stream.peakViewers)} />}
           </dl>
 
         </div>
@@ -130,7 +136,7 @@ export default function CoveragePage() {
       <dl className="mt-10 grid gap-6 sm:grid-cols-3">
         <Stat label="Views on my race coverage videos" value={compact(allCoverageViews)} />
         <Stat label="Races on the mic" value={String(events.length)} />
-        <Stat label="Views on the Last Soul English stream" value={`${compact(lastSoul.stream!.views)}+`} />
+        <Stat label="Views on the live streams I called" value={`${compact(allStreamViews)}+`} />
       </dl>
 
       {events.map((e, i) => (
