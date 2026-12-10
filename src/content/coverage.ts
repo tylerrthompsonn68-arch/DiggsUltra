@@ -16,12 +16,16 @@ export type CoverageEvent = {
   /** Paragraphs in Diggs's voice. */
   story: string[];
   photo: Photo;
+  /** Race logo for the "Live stream commentator for" strip; the name shows until one is added. */
+  logo?: Photo;
   gallery?: Photo[];
   stream?: {
     /** e.g. "English stream", "live stream" */
     name: string;
     views: number;
     hours?: number;
+    /** Roughly how many of those hours Diggs was on the mic. */
+    onAirHours?: number;
     url?: string;
     linkLabel?: string;
     peakViewers?: number;
@@ -53,7 +57,7 @@ export const longhorn: CoverageEvent = {
     height: 1600,
   },
   // Owner-supplied 2026-12-10 from YouTube analytics.
-  stream: { name: "live stream", views: 260_000, peakViewers: 7_000, typicalViewers: "1.5K–2K" },
+  stream: { name: "live stream", views: 260_000, hours: 62, onAirHours: 42, peakViewers: 7_000, typicalViewers: "1.5K–2K" },
   gallery: [
     {
       src: "/images/diggs/longhorn-booth-sign.jpg",
@@ -103,6 +107,7 @@ export const lastSoul: CoverageEvent = {
     name: "English stream",
     views: 1_000_000, // "1M+" (1,007,373 on 2026-11-24)
     hours: 100,
+    onAirHours: 52, // owner-supplied 2026-12-10, "probably"
     url: "https://www.youtube.com/watch?v=E5o4pTPZmPs",
     linkLabel: "Watch the English stream",
   },
@@ -118,6 +123,7 @@ export const lastSoul: CoverageEvent = {
 export const events: CoverageEvent[] = [longhorn, lastSoul];
 export const allCoverageViews = events.reduce((n, e) => n + eventVideoViews(e), 0);
 export const allStreamViews = events.reduce((n, e) => n + (e.stream?.views ?? 0), 0);
+export const allOnAirHours = events.reduce((n, e) => n + (e.stream?.onAirHours ?? 0), 0);
 
 /** Owner-supplied 2026-12-10. Date and place to add once confirmed. */
 export const nextUp: { name: string; when?: string; where?: string } = { name: "Matt Johnson's 23 Ranch" };
