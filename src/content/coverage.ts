@@ -13,7 +13,7 @@ export type CoverageEvent = {
   when: string;
   where: string;
   role: string;
-  /** Paragraphs in Diggs's voice. */
+  /** Paragraphs in Diggs's voice. Empty hides the write-up (and the stream sentence) for that race. */
   story: string[];
   photo: Photo;
   /** Race logo for the "Live stream commentator for" strip; the name shows until one is added. */
@@ -46,10 +46,8 @@ export const longhorn: CoverageEvent = {
   when: "December 5, 2026",
   where: "Dripping Springs, Texas",
   role: "live stream commentator",
-  story: [
-    "I called the Longhorn Last Stand live from the booth, longhorn skull on the wall and a rotating crew on the mics beside me.",
-    "Before the start I put out a 40-minute YouTube breakdown of who was in the field, then ran hype videos into race day and live updates all the way through.",
-  ],
+  // Write-up removed at owner request 2026-12-14; he is sending a rewritten summary.
+  story: [],
   photo: {
     src: "/images/diggs/longhorn-booth-trio.jpg",
     alt: "Diggs and two co-commentators smiling in the Longhorn Last Stand broadcast booth, a longhorn skull on the wall behind them",

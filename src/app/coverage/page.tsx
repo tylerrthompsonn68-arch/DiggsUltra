@@ -45,7 +45,7 @@ function EventSection({ e, first }: { e: CoverageEvent; first: boolean }) {
           priority={first}
         />
         <div>
-          <div className="text-ink-muted">
+          {e.story.length > 0 && <div className="mb-8 text-ink-muted">
             {e.story.map((p, i) => (
               <p key={i} className={i ? "mt-4" : ""}>{p}</p>
             ))}
@@ -63,9 +63,9 @@ function EventSection({ e, first }: { e: CoverageEvent; first: boolean }) {
                 {e.stream.linkLabel}
               </a>
             )}
-          </div>
+          </div>}
 
-          <dl className="mt-8 grid gap-6 sm:grid-cols-2">
+          <dl className="grid gap-6 sm:grid-cols-2">
             <Stat label={`Views on my ${e.name} videos`} value={compact(eventVideoViews(e))} />
             {e.stream && <Stat label={`Views on the ${e.stream.name}`} value={`${compact(e.stream.views)}+`} />}
             {e.stream?.onAirHours && <Stat label="Hours on the mic" value={`~${e.stream.onAirHours}`} />}
