@@ -60,3 +60,6 @@ Longhorn live stream (owner-supplied 2026-12-10, YouTube analytics): 260K views,
 
 ## 2026-12-10: "Live stream commentator for" strip, on-air hours
 Owner-supplied: Longhorn live stream ran 62 hours and he was on air for "probably" 42; at Last Soul he was on the stream for "probably" 52 of the ~100 hours. Shown as "~42" / "~52" hours on the mic, "~94" combined at the top of /coverage (replaces "Races on the mic"). Owner asked for a clear "Live stream commentator for" line with the Last Soul and Longhorn logos at the top of /coverage. No logo files were on the machine, so the strip shows each race name in display type until the owner supplies the logo files (the `logo` field on each race in src/content/coverage.ts); logos are the races' marks, used only to show the races he called, with files from the owner.
+
+## 2026-12-14: Longhorn write-up removed
+Owner asked to remove the Longhorn Last Stand write-up (both story paragraphs and the stream sentence) from /coverage; he will send a rewritten summary. `story` is now empty for Longhorn, and an empty story hides the whole text block. Stats, table, and photos stay. Last Soul unchanged.
